@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أعمالنا | تطبيقات ذكية بأقل تكلفة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+    }
+    .modal-backdrop {
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white shadow-lg shadow-indigo-600/30">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <path d="M10 18h4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white sm:text-lg">معرض أعمالنا</h1>
+          <p class="text-xs text-slate-400">تطبيقات مخصصة خلال 24–72 ساعة</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnOpenSettings" type="button" class="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-indigo-500 hover:text-white">
+          إعدادات الصفحة
+        </button>
+        <button id="btnQuickOrder" type="button" class="rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-400">
+          اطلب تطبيقك
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8">
+    <!-- القسم الترحيبي -->
+    <section class="mb-8 rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 p-6 sm:p-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-xl">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
+            جاهز للتخصيص الفوري
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+            نحوّل فكرة مشروعك إلى تطبيق عملي بأقل تكلفة
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            تصفح تطبيقاتنا الجاهزة والقوالب القابلة للتخصيص باسم وشعار مشروعك، سواء كـ <strong class="text-white">تطبيق ويب سريع (PWA)</strong> أو <strong class="text-white">تطبيق أندرويد (APK)</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:min-w-[220px]">
+          <div class="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-3.5 text-center">
+            <div id="statCount" class="text-xl font-extrabold text-indigo-400">5</div>
+            <div class="mt-0.5 text-xs text-slate-400">نماذج وتطبيقات</div>
+          </div>
+          <div class="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-3.5 text-center">
+            <div class="text-xl font-extrabold text-emerald-400">48 س</div>
+            <div class="mt-0.5 text-xs text-slate-400">متوسط التسليم</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- فلاتر التصنيف -->
+    <section class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div id="filterTabs" class="flex flex-wrap gap-2">
+        <button type="button" data-filter="all" class="filter-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition">
+          الكل
+        </button>
+        <button type="button" data-filter="live" class="filter-btn rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-indigo-500">
+          تطبيقات منجزة
+        </button>
+        <button type="button" data-filter="template" class="filter-btn rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-indigo-500">
+          قوالب جاهزة للعملاء
+        </button>
+      </div>
+
+      <button id="btnAddProject" type="button" class="rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-bold text-indigo-300 transition hover:bg-indigo-500/20">
+        + إضافة عمل جديد
+      </button>
+    </section>
+
+    <!-- شبكة الأعمال -->
+    <section id="projectsGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></section>
+  </main>
+
+  <!-- نافذة تفاصيل المشروع -->
+  <div id="detailModal" class="modal-backdrop fixed inset-0 z-40 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalBadge" class="inline-block rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-300"></span>
+          <h3 id="modalTitle" class="mt-2 text-xl font-extrabold text-white"></h3>
+        </div>
+        <button id="closeDetailModal" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white">
+          إغلاق
+        </button>
+      </div>
+      <p id="modalDesc" class="mt-3 text-sm leading-relaxed text-slate-300"></p>
+      <div class="mt-4">
+        <div class="text-xs font-bold text-slate-400">أبرز المزايا:</div>
+        <ul id="modalFeatures" class="mt-2 space-y-1.5 text-sm text-slate-200"></ul>
+      </div>
+      <div class="mt-5 flex items-center justify-between rounded-2xl border border-slate-700/70 bg-slate-900/70 px-4 py-3 text-xs">
+        <span class="text-slate-400">مدة التنفيذ المتوقعة: <strong id="modalTime" class="text-white"></strong></span>
+        <span class="text-slate-400">النوع: <strong id="modalPlatform" class="text-emerald-400"></strong></span>
+      </div>
+      <div class="mt-5 flex gap-3">
+        <button id="modalOrderBtn" type="button" class="flex-1 rounded-xl bg-emerald-500 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+          اطلب تطبيقاً مشابهاً
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة طلب تطبيق جديد -->
+  <div id="orderModal" class="modal-backdrop fixed inset-0 z-40 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">اطلب تطبيقك المخصص</h3>
+        <button id="closeOrderModal" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white">
+          إغلاق
+        </button>
+      </div>
+      <form id="orderForm" class="mt-4 space-y-3.5">
+        <div>
+          <label for="orderAppType" class="mb-1 block text-xs font-semibold text-slate-300">نوع التطبيق المطلوب</label>
+          <input id="orderAppType" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="مثال: تطبيق حجز مواعيد" />
+        </div>
+        <div>
+          <label for="orderClientName" class="mb-1 block text-xs font-semibold text-slate-300">اسمك أو اسم المشروع</label>
+          <input id="orderClientName" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="مثال: مطعم الريف" />
+        </div>
+        <div>
+          <label for="orderNotes" class="mb-1 block text-xs font-semibold text-slate-300">تفاصيل أو ميزات إضافية</label>
+          <textarea id="orderNotes" rows="3" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="اكتب ما تحتاجه باختصار..."></textarea>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="submit" class="flex-1 rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+            إرسال عبر واتساب
+          </button>
+          <button id="btnCopyOrder" type="button" class="rounded-xl border border-slate-600 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 hover:bg-slate-700">
+            نسخ الطلب
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة عمل جديد -->
+  <div id="addModal" class="modal-backdrop fixed inset-0 z-40 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">إضافة عمل إلى المعرض</h3>
+        <button id="closeAddModal" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white">
+          إغلاق
+        </button>
+      </div>
+      <form id="addProjectForm" class="mt-4 space-y-3">
+        <div>
+          <label for="newTitle" class="mb-1 block text-xs font-semibold text-slate-300">اسم التطبيق</label>
+          <input id="newTitle" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="مثال: تطبيق صالون النخبة" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="newCategory" class="mb-1 block text-xs font-semibold text-slate-300">التصنيف</label>
+            <select id="newCategory" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none">
+              <option value="live">تطبيق منجز</option>
+              <option value="template">قالب جاهز</option>
+            </select>
+          </div>
+          <div>
+            <label for="newPlatform" class="mb-1 block text-xs font-semibold text-slate-300">المنصة</label>
+            <input id="newPlatform" type="text" required value="PWA / Android" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="newDesc" class="mb-1 block text-xs font-semibold text-slate-300">وصف مختصر</label>
+          <textarea id="newDesc" rows="2" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="ماذا يفعل التطبيق؟"></textarea>
+        </div>
+        <div>
+          <label for="newFeatures" class="mb-1 block text-xs font-semibold text-slate-300">المزايا (افصل بينها بفاصلة)</label>
+          <input id="newFeatures" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="حجز فوري، إشعارات، لوحة تحكم" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-500">
+          حفظ في المعرض
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات رقم الواتساب -->
+  <div id="settingsModal" class="modal-backdrop fixed inset-0 z-40 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">إعدادات التواصل</h3>
+        <button id="closeSettingsModal" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-bold text-slate-300 hover:text-white">
+          إغلاق
+        </button>
+      </div>
+      <form id="settingsForm" class="mt-4 space-y-3">
+        <div>
+          <label for="waNumberInput" class="mb-1 block text-xs font-semibold text-slate-300">رقم الواتساب (مع رمز الدولة بدون +)</label>
+          <input id="waNumberInput" type="text" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" placeholder="972597977866" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-bold text-white hover:bg-indigo-500">
+          حفظ الرقم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار Toast -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-2xl border border-emerald-500/40 bg-slate-900 px-5 py-3 text-xs font-bold text-emerald-300 shadow-xl"></div>
+
+  <script>
+    const defaultProjects = [
+      {
+        id: "touchscanoff",
+        title: "TouchScanOff",
+        category: "live",
+        badge: "تطبيق أندرويد منجز",
+        platform: "Android APK",
+        delivery: "جاهز",
+        accent: "from-rose-500/20 to-indigo-500/10 border-rose-500/30",
+        desc: "تطبيق أندرويد ذكي يفحص الشاشة لاكتشاف مناطق اللمس الوهمي ويعطلها دون روت، مع سجل فحوصات وزر عائم قابل للسحب.",
+        features: ["فحص تلقائي بمدة قابلة للاختيار", "سجل فحوصات بالتاريخ والوقت", "زر عائم يُسحب ويُخفى بسهولة"]
+      },
+      {
+        id: "ekhtaberni",
+        title: "تطبيق اختبرني",
+        category: "live",
+        badge: "تطبيق ويب ذكي",
+        platform: "PWA (موبايل وويب)",
+        delivery: "جاهز",
+        accent: "from-indigo-500/20 to-cyan-500/10 border-indigo-500/30",
+        desc: "منصة تعليمية تحول ملفات المحاضرات إلى اختبارات تفاعلية وتحضّر الخريجين لمقابلات العمل بالذكاء الاصطناعي.",
+        features: ["تحويل المحاضرات لاختبارات فورية", "وضع مقابلات العمل مع تقييم ذكي", "تصميم عربي متوافق مع الهواتف"]
+      },
+      {
+        id: "booking",
+        title: "تطبيق حجز المواعيد",
+        category: "template",
+        badge: "قالب جاهز للتخصيص",
+        platform: "PWA / Android",
+        delivery: "24 ساعة",
+        accent: "from-emerald-500/20 to-teal-500/10 border-emerald-500/30",
+        desc: "مناسب للعيادات، مراكز التجميل، والصالونات لتنظيم حجوزات العملاء وإرسال تأكيدات سريعة.",
+        features: ["اختيار اليوم والوقت المتاح", "إشعار فوري لصاحب المشروع", "تخصيص كامل بالشعار والألوان"]
+      },
+      {
+        id: "menu",
+        title: "منيو المطعم والطلبات",
+        category: "template",
+        badge: "قالب جاهز للتخصيص",
+        platform: "PWA + QR",
+        delivery: "24 ساعة",
+        accent: "from-amber-500/20 to-orange-500/10 border-amber-500/30",
+        desc: "قائمة طعام رقمية سريعة للمطاعم والكافيهات مع سلة طلبات ترسل الطلب مباشرة إلى واتساب المحل.",
+        features: ["تصنيفات واضحة للأصناف والأسعار", "سلة طلبات فورية بدون عمولات", "يعمل بمسح رمز QR أو رابط مباشر"]
+      },
+      {
+        id: "store",
+        title: "متجر إلكتروني خفيف",
+        category: "template",
+        badge: "قالب جاهز للتخصيص",
+        platform: "PWA / Android",
+        delivery: "48–72 ساعة",
+        accent: "from-violet-500/20 to-fuchsia-500/10 border-violet-500/30",
+        desc: "متجر مخصص لأصحاب المشاريع الصغيرة لعرض المنتجات واستقبال الطلبات بأقل تكلفة تشغيلية.",
+        features: ["عرض المنتجات والبحث السريع", "حساب الإجمالي وتفاصيل التوصيل", "لوحة بسيطة لتحديث المنتجات"]
+      }
+    ];
+
+    let projects = [...defaultProjects];
+    let currentFilter = "all";
+    let whatsappNumber = "972597977866";
+    let activeProject = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("aamalna_projects_v1");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) projects = parsed;
+        }
+        const savedWa = localStorage.getItem("aamalna_wa_v1");
+        if (savedWa) whatsappNumber = savedWa;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("aamalna_projects_v1", JSON.stringify(projects));
+        localStorage.setItem("aamalna_wa_v1", whatsappNumber);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      const filtered = currentFilter === "all"
+        ? projects
+        : projects.filter((p) => p.category === currentFilter);
+
+      document.getElementById("statCount").textContent = String(projects.length);
+      grid.innerHTML = "";
+
+      filtered.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = `flex flex-col justify-between rounded-3xl border bg-gradient-to-br p-5 transition hover:-translate-y-0.5 ${p.accent || "from-slate-800 to-slate-900 border-slate-700"}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-slate-950/60 px-3 py-1 text-[11px] font-semibold text-indigo-300">${p.badge}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${p.platform}</span>
+            </div>
+            <h3 class="mt-3.5 text-lg font-extrabold text-white">${p.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">${p.desc}</p>
+            <ul class="mt-3 space-y-1 text-xs text-slate-300">
+              ${p.features.slice(0, 3).map((f) => `<li class="flex items-center gap-1.5"><span class="text-emerald-400">•</span><span>${f}</span></li>`).join("")}
+            </ul>
+          </div>
+          <div class="mt-5 flex items-center gap-2 border-t border-slate-700/50 pt-4">
+            <button type="button" data-action="details" data-id="${p.id}" class="flex-1 rounded-xl border border-slate-600 bg-slate-900/80 py-2 text-xs font-bold text-slate-200 transition hover:border-indigo-400 hover:text-white">
+              التفاصيل
+            </button>
+            <button type="button" data-action="order" data-id="${p.id}" class="flex-1 rounded-xl bg-indigo-600 py-2 text-xs font-bold text-white transition hover:bg-indigo-500">
+              اطلب مثله
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function openProjectDetails(projectId) {
+      const p = projects.find((item) => item.id === projectId);
+      if (!p) return;
+      activeProject = p;
+      document.getElementById("modalBadge").textContent = p.badge;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalTime").textContent = p.delivery;
+      document.getElementById("modalPlatform").textContent = p.platform;
+      document.getElementById("modalFeatures").innerHTML = p.features
+        .map((f) => `<li class="flex items-center gap-2"><span class="text-emerald-400">✓</span><span>${f}</span></li>`)
+        .join("");
+      openModal("detailModal");
+    }
+
+    function openOrderFor(appTitle) {
+      document.getElementById("orderAppType").value = appTitle || "";
+      openModal("orderModal");
+    }
+
+    function buildOrderMessage() {
+      const type = document.getElementById("orderAppType").value.trim();
+      const name = document.getElementById("orderClientName").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+      return `مرحباً، أرغب في طلب تطبيق مخصص:\n- نوع التطبيق: ${type}\n- الاسم/المشروع: ${name}\n- التفاصيل: ${notes || "لا توجد ملاحظات إضافية"}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderProjects();
+
+      document.getElementById("filterTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        currentFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? "filter-btn rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition"
+            : "filter-btn rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-indigo-500";
+        });
+        renderProjects();
+      });
+
+      document.getElementById("projectsGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-id");
+        const action = btn.getAttribute("data-action");
+        if (action === "details") openProjectDetails(id);
+        if (action === "order") {
+          const p = projects.find((item) => item.id === id);
+          openOrderFor(p ? p.title : "");
+        }
+      });
+
+      document.getElementById("btnQuickOrder").addEventListener("click", () => openOrderFor(""));
+      document.getElementById("modalOrderBtn").addEventListener("click", () => {
+        closeModal("detailModal");
+        openOrderFor(activeProject ? activeProject.title : "");
+      });
+
+      document.getElementById("closeDetailModal").addEventListener("click", () => closeModal("detailModal"));
+      document.getElementById("closeOrderModal").addEventListener("click", () => closeModal("orderModal"));
+      document.getElementById("closeAddModal").addEventListener("click", () => closeModal("addModal"));
+      document.getElementById("closeSettingsModal").addEventListener("click", () => closeModal("settingsModal"));
+
+      document.getElementById("btnAddProject").addEventListener("click", () => openModal("addModal"));
+      document.getElementById("btnOpenSettings").addEventListener("click", () => {
+        document.getElementById("waNumberInput").value = whatsappNumber;
+        openModal("settingsModal");
+      });
+
+      document.getElementById("orderForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = encodeURIComponent(buildOrderMessage());
+        window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank", "noopener");
+        closeModal("orderModal");
+        showToast("تم تجهيز رسالة الطلب للواتساب");
+      });
+
+      document.getElementById("btnCopyOrder").addEventListener("click", () => {
+        const msg = buildOrderMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showToast("تم نسخ تفاصيل الطلب")).catch(() => {});
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("تم نسخ تفاصيل الطلب");
+        }
+      });
+
+      document.getElementById("addProjectForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("newTitle").value.trim();
+        const category = document.getElementById("newCategory").value;
+        const platform = document.getElementById("newPlatform").value.trim();
+        const desc = document.getElementById("newDesc").value.trim();
+        const features = document.getElementById("newFeatures").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean);
+
+        projects.unshift({
+          id: "proj_" + Date.now(),
+          title,
+          category,
+          badge: category === "live" ? "تطبيق منجز" : "قالب جاهز للتخصيص",
+          platform,
+          delivery: "48 ساعة",
+          accent: "from-indigo-500/20 to-slate-800 border-indigo-500/30",
+          desc,
+          features: features.length ? features : ["تخصيص كامل حسب الطلب"]
+        });
+        saveState();
+        renderProjects();
+        e.target.reset();
+        closeModal("addModal");
+        showToast("تمت إضافة العمل إلى المعرض");
+      });
+
+      document.getElementById("settingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        whatsappNumber = document.getElementById("waNumberInput").value.replace(/[^\d]/g, "");
+        saveState();
+        closeModal("settingsModal");
+        showToast("تم حفظ رقم الواتساب");
+      });
+    });
+  </script>
+</body>
+</html>
